@@ -118,7 +118,7 @@ namespace DVDL
                 case "National No.": FilterColumn = "NationalNo"; break;
                 case "First Name": FilterColumn = "FirstName"; break;
                 case "Phone": FilterColumn = "Phone"; break;
-                case "Nationality": FilterColumn = "CountryName"; break;
+                case "Nationality": FilterColumn = "CountryName"; break; 
                 default: FilterColumn = "None"; break;
             }
 
@@ -133,13 +133,19 @@ namespace DVDL
             {
                 if (!int.TryParse(txtFilterValue.Text.Trim(), out int _))
                 {
-                    txtFilterValue.Text = ""; 
+                    txtFilterValue.Text = "";
                     return;
                 }
                 _dtPeopleDisplay.DefaultView.RowFilter = string.Format("[{0}] = {1}", FilterColumn, txtFilterValue.Text.Trim());
             }
-            lblRecordsCount.Text = "# Records: " + _dtPeopleDisplay.DefaultView.Count.ToString();
+            else
+            {
+                _dtPeopleDisplay.DefaultView.RowFilter = string.Format("[{0}] LIKE '{1}%'", FilterColumn, txtFilterValue.Text.Trim());
+            }
 
+            lblRecordsCount.Text = "# Records: " + _dtPeopleDisplay.DefaultView.Count.ToString();
         }
+
+    
     }
 }
