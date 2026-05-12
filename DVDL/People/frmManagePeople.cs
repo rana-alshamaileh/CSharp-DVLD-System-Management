@@ -82,6 +82,7 @@ namespace DVDL
             Form frm = new frmPersonInfo(SelectedPersonID);
 
             frm.ShowDialog();
+            _RefreshPeopleList();
 
         }
 

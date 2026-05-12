@@ -249,7 +249,7 @@ namespace DVDLBussinessLayer
             DeactivateCurrentLicense();
             return NewLicense;
         }
-        public clsLicense Replace(enIssueReason issueReason, int CreatedByPersonID)
+        public clsLicense Replace(enIssueReason issueReason, int CreatedByUserID)
         {
             clsApplication application = new clsApplication();
             application.ApplicantPersonID = this.DriverInfo.PersonID;
@@ -258,30 +258,37 @@ namespace DVDLBussinessLayer
             application.ApplicationStatus = clsApplication.enStatus.Completed;
             application.LastStatusDate = DateTime.Now;
             application.PaidFees = clsApplicationTypes.Find(application.ApplicationTypeID).ApplicationFees;
-            application.CreatedByUserID = CreatedByPersonID;
+            application.CreatedByUserID = CreatedByUserID; 
+
             if (!application.Save())
             {
                 return null;
             }
+
             clsLicense NewLicense = new clsLicense();
             NewLicense.ApplicationID = application.ApplicationID;
             NewLicense.DriverID = this.DriverInfo.DriverID;
             NewLicense.LicenseClass = this.LicenseClass;
             NewLicense.IssueDate = DateTime.Now;
+
             int DefaultValidLength = this.LicenceInfo.DefaultValidityLength;
             NewLicense.ExpirationDate = DateTime.Now.AddYears(DefaultValidLength);
-            NewLicense.Notes = Notes;
-            NewLicense.PaidFees = (float)this.LicenceInfo.ClassFees;
+
+            NewLicense.Notes = this.Notes;
+            NewLicense.PaidFees = 0; 
             NewLicense.IsActive = true;
             NewLicense.IssueReason = issueReason;
-            NewLicense.CreatedByUserID = CreatedByPersonID;
+            NewLicense.CreatedByUserID = CreatedByUserID; 
+
             if (!NewLicense.Save())
             {
                 return null;
             }
+
             DeactivateCurrentLicense();
+
             return NewLicense;
         }
-       
+
     }
 }

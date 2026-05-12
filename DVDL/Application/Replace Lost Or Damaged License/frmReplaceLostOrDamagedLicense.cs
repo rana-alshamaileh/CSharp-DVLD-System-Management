@@ -51,7 +51,7 @@ namespace DVDL.Application.Replace_Lost_Or_Damaged_License
             clsLicense.enIssueReason IssueReason = (rbDamagedLicense.Checked) ?
                 clsLicense.enIssueReason.ReplacementDamaged : clsLicense.enIssueReason.ReplacementforLost;
 
-            clsLicense NewLicense = ucDriverLicense_nfoWithFilter1.SelectedLicenseInfo.Replace(IssueReason, clsGlobal.CurrentUser.PersonID);
+            clsLicense NewLicense = ucDriverLicense_nfoWithFilter1.SelectedLicenseInfo.Replace(IssueReason, clsGlobal.CurrentUser.UserID);
 
             if (NewLicense == null)
             {
@@ -102,6 +102,11 @@ namespace DVDL.Application.Replace_Lost_Or_Damaged_License
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void rbLostLicense_CheckedChanged(object sender, EventArgs e)
+        {
+            _UpdateApplicationFees();
         }
     }
 }
